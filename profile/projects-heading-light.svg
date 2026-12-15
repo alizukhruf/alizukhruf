@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="112" viewBox="0 0 1280 112" role="img" aria-label="Featured projects">
+<style>@media (prefers-reduced-motion: reduce){animate,animateTransform{display:none}}</style>
+<rect x="1" y="1" width="1278" height="110" rx="14" fill="#fffdf5" stroke="#d0d7de" stroke-width="2"/>
+<rect x="44" y="34" width="16" height="16" rx="3" fill="#216e39" opacity="1"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.000;0.030;0.88;0.94;1" dur="12s" repeatCount="indefinite"/></rect>
+<rect x="66" y="34" width="16" height="16" rx="3" fill="#40c463" opacity="1"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.005;0.035;0.88;0.94;1" dur="12s" repeatCount="indefinite"/></rect>
+<rect x="88" y="34" width="16" height="16" rx="3" fill="#144d2a" opacity="1"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.010;0.040;0.88;0.94;1" dur="12s" repeatCount="indefinite"/></rect>
+<rect x="110" y="34" width="16" height="16" rx="3" fill="#40c463" opacity="1"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.015;0.045;0.88;0.94;1" dur="12s" repeatCount="indefinite"/></rect>
+<rect x="132" y="34" width="16" height="16" rx="3" fill="#40c463" opacity="1"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.020;0.050;0.88;0.94;1" dur="12s" repeatCount="indefinite"/></rect>
+<rect x="154" y="34" width="16" height="16" rx="3" fill="#216e39" opacity="1"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.025;0.055;0.88;0.94;1" dur="12s" repeatCount="indefinite"/></rect>
+<rect x="176" y="34" width="16" height="16" rx="3" fill="#144d2a" opacity="1"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.030;0.060;0.88;0.94;1" dur="12s" repeatCount="indefinite"/></rect>
+<rect x="198" y="34" width="16" height="16" rx="3" fill="#216e39" opacity="1"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.035;0.065;0.88;0.94;1" dur="12s" repeatCount="indefinite"/></rect>
+<rect x="220" y="34" width="16" height="16" rx="3" fill="#9be9a8" opacity="1"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.040;0.070;0.88;0.94;1" dur="12s" repeatCount="indefinite"/></rect>
+<rect x="242" y="34" width="16" height="16" rx="3" fill="#216e39" opacity="1"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.045;0.075;0.88;0.94;1" dur="12s" repeatCount="indefinite"/></rect>
+<rect x="264" y="34" width="16" height="16" rx="3" fill="#144d2a" opacity="1"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.050;0.080;0.88;0.94;1" dur="12s" repeatCount="indefinite"/></rect>
+<rect x="286" y="34" width="16" height="16" rx="3" fill="#40c463" opacity="1"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.055;0.085;0.88;0.94;1" dur="12s" repeatCount="indefinite"/></rect>
+<rect x="308" y="34" width="16" height="16" rx="3" fill="#144d2a" opacity="1"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.060;0.090;0.88;0.94;1" dur="12s" repeatCount="indefinite"/></rect>
+<rect x="330" y="34" width="16" height="16" rx="3" fill="#9be9a8" opacity="1"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.065;0.095;0.88;0.94;1" dur="12s" repeatCount="indefinite"/></rect>
+<rect x="352" y="34" width="16" height="16" rx="3" fill="#216e39" opacity="1"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.070;0.100;0.88;0.94;1" dur="12s" repeatCount="indefinite"/></rect>
+<rect x="374" y="34" width="16" height="16" rx="3" fill="#216e39" opacity="1"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.075;0.105;0.88;0.94;1" dur="12s" repeatCount="indefinite"/></rect>
+<text x="44" y="84" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#1f2328" text-anchor="start">Featured Projects<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.042;0.072;0.88;0.94;1" dur="12s" repeatCount="indefinite"/></text>
+</svg>

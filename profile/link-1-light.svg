@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="305" height="96" viewBox="0 0 305 96" role="img" aria-label="GitHub">
+<style>@media (prefers-reduced-motion: reduce){animate,animateTransform{display:none}}</style>
+<rect x="1" y="1" width="303" height="94" rx="14" fill="#fffdf5" stroke="#d0d7de" stroke-width="2"/>
+<rect x="24" y="22" width="52" height="52" rx="12" fill="#30a14e"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.017;0.047;0.88;0.94;1" dur="12s" repeatCount="indefinite"/></rect>
+<text x="50" y="57" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="21" font-weight="800" fill="#ffffff" text-anchor="middle">GH<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.025;0.055;0.88;0.94;1" dur="12s" repeatCount="indefinite"/></text>
+<text x="92" y="48" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2328" text-anchor="start">GitHub<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.033;0.063;0.88;0.94;1" dur="12s" repeatCount="indefinite"/></text>
+<text x="92" y="76" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#656d76" text-anchor="start">@alizukhruf<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.042;0.072;0.88;0.94;1" dur="12s" repeatCount="indefinite"/></text>
+</svg>
