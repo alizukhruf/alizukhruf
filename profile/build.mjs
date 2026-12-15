@@ -1,7 +1,7 @@
 // GitHub profile README made of contribution squares.
 // Run: node profile/build.mjs
 // Fetches real GitHub numbers; falls back to clearly labelled sample data.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -246,6 +246,8 @@ function streaks(days) {
 
 /* ------------------------------ CARDS ------------------------------ */
 const avatarGrid = JSON.parse(readFileSync(join(here, 'avatar-grid.json'), 'utf8'));
+const avatarColors = existsSync(join(here, 'avatar-colors.json'))
+  ? JSON.parse(readFileSync(join(here, 'avatar-colors.json'), 'utf8')) : null;
 
 function headerCard(t, themeName) {
   const parts = [];
@@ -255,8 +257,9 @@ function headerCard(t, themeName) {
   for (let y = 0; y < 40; y++) for (let x = 0; x < 40; x++) {
     const lvl = avatarGrid[y][x];
     if (lvl < 0) continue; // background removed -> square stays empty
-    const idx = themeName === 'dark' ? lvl : 6 - lvl;
-    batch.add(52 + x * cell, 50 + y * cell, size, t.ramp[idx], (x + y) * 0.012, 1, 1.5);
+    // Real sampled colours keep the face clearly visible in both themes.
+    const fill = avatarColors?.[y]?.[x] || t.ramp[themeName === 'dark' ? lvl : 6 - lvl];
+    batch.add(52 + x * cell, 50 + y * cell, size, fill, (x + y) * 0.012, 1, 1.5);
   }
   // Name: starts as a random contribution graph, then the letters light up.
   const rand = seeded(7);
