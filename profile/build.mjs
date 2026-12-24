@@ -2,6 +2,7 @@
 // Run: node profile/build.mjs
 // Fetches real GitHub numbers; falls back to clearly labelled sample data.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -147,6 +148,26 @@ async function getJSON(url) {
   return res.json();
 }
 
+async function fetchContributions(u) {
+  try {
+    const res = await fetch(`https://github.com/users/${u}/contributions`, {
+      headers: { 'User-Agent': 'alizukhruf-profile-readme' }, signal: AbortSignal.timeout(15000),
+    });
+    const html = await res.text();
+    const counts = {};
+    for (const m of html.matchAll(/for="(contribution-day-component-[^"]+)"[^>]*>([^<]+)</g)) {
+      const n = m[2].match(/^(\d+) contribution/);
+      counts[m[1]] = n ? Number(n[1]) : 0;
+    }
+    const days = [];
+    for (const m of html.matchAll(/data-date="([\d-]+)" id="(contribution-day-component-[^"]+)" data-level="(\d)"/g)) {
+      days.push({ date: m[1], level: Number(m[3]), count: counts[m[2]] ?? 0 });
+    }
+    days.sort((a, b) => a.date.localeCompare(b.date));
+    return days.length ? days : null;
+  } catch { return null; }
+}
+
 async function fetchData() {
   const u = CONFIG.username;
   const sample = {
@@ -179,25 +200,7 @@ async function fetchData() {
       .map(([k, v]) => [k, (v / totalBytes) * 100])
       .sort((a, b) => b[1] - a[1]).slice(0, 6);
 
-    // Contribution calendar (public HTML, no token needed)
-    let days = null;
-    try {
-      const res = await fetch(`https://github.com/users/${u}/contributions`, {
-        headers: { 'User-Agent': 'alizukhruf-profile-readme' }, signal: AbortSignal.timeout(15000),
-      });
-      const html = await res.text();
-      const counts = {};
-      for (const m of html.matchAll(/for="(contribution-day-component-[^"]+)"[^>]*>([^<]+)</g)) {
-        const n = m[2].match(/^(\d+) contribution/);
-        counts[m[1]] = n ? Number(n[1]) : 0;
-      }
-      days = [];
-      for (const m of html.matchAll(/data-date="([\d-]+)" id="(contribution-day-component-[^"]+)" data-level="(\d)"/g)) {
-        days.push({ date: m[1], level: Number(m[3]), count: counts[m[2]] ?? 0 });
-      }
-      days.sort((a, b) => a.date.localeCompare(b.date));
-      if (!days.length) days = null;
-    } catch { days = null; }
+    const days = await fetchContributions(u);
 
     return {
       sample: false,
@@ -209,6 +212,21 @@ async function fetchData() {
       days, repoInfo,
     };
   } catch (err) {
+    // Unauthenticated API calls share a small rate limit and can 403.
+    // On Forge's machine, fall back to the authenticated GitHub helper
+    // (stored token) so the daily refresh still gets real numbers.
+    const helper = `${process.env.HOME}/workspace/custom-connectors/custom.github/bin/github.py`;
+    if (existsSync(helper)) {
+      try {
+        const out = execFileSync('python3', [helper, 'profile-data', u],
+          { encoding: 'utf8', timeout: 120000 });
+        const data = JSON.parse(out);
+        console.warn('Unauthenticated fetch failed; used authenticated helper data.');
+        return { sample: false, ...data, days: await fetchContributions(u) };
+      } catch (e) {
+        console.warn('Authenticated helper also failed:', e.message);
+      }
+    }
     console.warn('GitHub fetch failed, using sample data:', err.message);
     return sample;
   }
